@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>แพ็คเกจราคา - HygieGo</title>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        body {
+            background-color: #f5f7fa;
+            /* พื้นหลังสีเทาอ่อนช่วยให้การ์ดเด่น */
+        }
+
+        .pricing-section {
+            padding: 50px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+            /* จัดกึ่งกลางหน้าจอ */
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            color: #023440;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        /* กล่องรวมการ์ด: บังคับให้เรียงแนวนอน */
+        .pricing-container {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        .price-card {
+            background: white;
+            width: 300px;
+            padding: 40px 30px;
+            border-radius: 16px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+            position: relative;
+            border: 1px solid #eee;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.3s;
+        }
+
+        .price-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .price-card.popular {
+            border: 2px solid #00c853;
+            transform: scale(1.05);
+            z-index: 1;
+        }
+
+        .price-card.popular:hover {
+            transform: scale(1.05) translateY(-10px);
+        }
+
+        .badge-popular {
+            position: absolute;
+            top: -12px;
+            right: 20px;
+            background: #00c853;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
+        .price-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .price-header h3 {
+            font-size: 1.5rem;
+            color: #333;
+            margin-bottom: 15px;
+        }
+
+        .price {
+            font-size: 3rem;
+            font-weight: 600;
+            color: #023440;
+        }
+
+        .price-features {
+            list-style: none;
+            padding: 0;
+            margin: 0 0 30px 0;
+            flex-grow: 1;
+            text-align: left;
+        }
+
+        .price-features li {
+            margin-bottom: 15px;
+            color: #555;
+            display: flex;
+            align-items: center;
+            font-size: 0.95rem;
+        }
+
+        .price-features li i {
+            margin-right: 10px;
+            font-size: 1.1rem;
+        }
+
+        .price-features li i.fa-check-circle {
+            color: #28a745;
+        }
+
+        .price-features li i.fa-times-circle {
+            color: #ccc;
+        }
+
+        .price-features li.disabled {
+            color: #aaa;
+            text-decoration: line-through;
+        }
+
+        .btn-buy {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-blue {
+            background: #e3f2fd;
+            color: #1565c0;
+        }
+
+        .btn-green {
+            background: #00c853;
+            color: white;
+            box-shadow: 0 5px 15px rgba(0, 185, 0, 0.3);
+        }
+
+        .btn-purple {
+            background: #f3e5f5;
+            color: #7b1fa2;
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar" id="main-nav">
+        <div class="nav-container">
+            <div class="logo">
+                <a href="index.html" style="text-decoration:none; color:white;"><i class="fas fa-shield-alt"></i>
+                    HygieGo</a>
+            </div>
+            <div class="nav-links">
+                <div class="nav-links">
+                    <a href="index.html">หน้าหลัก</a>
+                    <a href="about.html">เกี่ยวกับเรา</a> 
+                    <a href="portfolio.html">ผลงาน</a> 
+                    <a href="services.html">บริการของเรา</a>
+                    <a href="pricing.html">แพ็คเกจราคา</a>
+                    <a href="https://line.me/R/ti/p/@811cltri" target="_blank" style="color:#00B900; font-weight:bold;">
+                        <i class="fab fa-line"></i> ติดต่อสอบถาม
+                    </a>
+                </div>
+                <div class="nav-auth" id="nav-auth-section">
+                    <button class="btn-login" onclick="openModal('auth-modal')">เข้าสู่ระบบ</button>
+                </div>
+            </div>
+    </nav>
+
+    <section id="pricing" class="pricing-section">
+        <div class="section-title">
+            <h2>แพ็คเกจและราคา</h2>
+            <p>เลือกระดับมาตรฐานที่เหมาะกับธุรกิจของคุณ</p>
+        </div>
+
+        <div class="pricing-container">
+            <div class="price-card">
+                <div class="price-header">
+                    <h3>Starter</h3>
+                    <div class="price">ฟรี</div>
+                    <p style="color:#777;">สำหรับร้านค้าขนาดเล็ก</p>
+                </div>
+                <ul class="price-features">
+                    <li><i class="fas fa-check-circle"></i> แบบประเมินตนเอง (Basic)</li>
+                    <li><i class="fas fa-check-circle"></i> เข้าถึงบทเรียนพื้นฐาน</li>
+                    <li class="disabled"><i class="fas fa-times-circle"></i> ใบรับรอง E-Certificate</li>
+                    <li class="disabled"><i class="fas fa-times-circle"></i> ผู้เชี่ยวชาญเข้าตรวจ</li>
+                </ul>
+                <button class="btn-buy btn-blue" onclick="openModal('auth-modal')">เริ่มต้นใช้งาน</button>
+            </div>
+
+            <div class="price-card popular">
+                <div class="badge-popular">ยอดนิยม</div>
+                <div class="price-header">
+                    <h3>Smart Standard</h3>
+                    <div class="price">฿9,900</div>
+                    <p style="color:#777;">ต่อปี</p>
+                </div>
+                <ul class="price-features">
+                    <li><i class="fas fa-check-circle"></i> ระบบตรวจสอบมาตรฐานเต็มรูปแบบ</li>
+                    <li><i class="fas fa-check-circle"></i> คอร์สอบรมพนักงานไม่จำกัด</li>
+                    <li><i class="fas fa-check-circle"></i> <strong>ใบรับรอง E-Certificate</strong></li>
+                    <li><i class="fas fa-check-circle"></i> ป้ายตั้งโต๊ะ QR Code</li>
+                </ul>
+                <button class="btn-buy btn-green" onclick="window.location.href='payment.html?plan=Smart Standard&price=9900'">เลือกแพ็คเกจนี้</button>
+            </div>
+
+            <div class="price-card">
+                <div class="price-header">
+                    <h3>Franchise</h3>
+                    <div class="price">฿25,000</div>
+                    <p style="color:#777;">ต่อสาขา / ต่อปี</p>
+                </div>
+                <ul class="price-features">
+                    <li><i class="fas fa-check-circle"></i> ทุกฟีเจอร์ใน Smart Standard</li>
+                    <li><i class="fas fa-check-circle"></i> ผู้เชี่ยวชาญเข้าตรวจหน้างาน</li>
+                    <li><i class="fas fa-check-circle"></i> Dashboard บริหารหลายสาขา</li>
+                    <li><i class="fas fa-check-circle"></i> API เชื่อมต่อ POS</li>
+                </ul>
+                <button class="btn-buy btn-purple" onclick="window.location.href='payment.html?plan=Franchise&price=25000'">เลือกแพ็คเกจนี้</button>
+            </div>
+        </div>
+    </section>
+
+    <div id="auth-modal" class="modal-overlay hidden">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('auth-modal')">&times;</span>
+            <div style="text-align: center; margin-bottom: 20px;">
+                <i class="fas fa-shield-alt" style="font-size: 40px; color: #00C3AA;"></i>
+                <h2 style="margin-top: 10px; color: #333;">เข้าสู่ระบบ</h2>
+            </div>
+            <div class="input-group">
+                <label style="color: #333; display:block; text-align:left; margin-bottom:5px;">ชื่อผู้ใช้</label>
+                <input type="text" id="login-user" placeholder="user, partner, admin" style="width:100%; padding:10px; border:1px solid #ddd; border-radius:5px; background: #f9f9f9; color: #333;">
+            </div>
+            <div class="input-group" style="margin-top:15px;">
+                <label style="color: #333; display:block; text-align:left; margin-bottom:5px;">รหัสผ่าน</label>
+                <input type="password" id="login-pass" placeholder="••••••••" style="width:100%; padding:10px; border:1px solid #ddd; border-radius:5px; background: #f9f9f9; color: #333;">
+            </div>
+            <button class="btn-full-login" onclick="login()" style="margin-top:20px; width:100%; padding:12px; border-radius:8px; background:#00C3AA; color:white; border:none; cursor:pointer; font-size:16px;">เข้าสู่ระบบ</button>
+            <p style="margin-top: 15px; font-size: 14px; color: #888; text-align:center;">*ทดสอบระบบ: พิมพ์ <b>user</b>, <b>partner</b>, หรือ <b>admin</b></p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

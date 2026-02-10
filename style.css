@@ -1,0 +1,1389 @@
+:root {
+    --bg-dark: #002b36;
+    /* สีพื้นหลังหน้าบ้าน */
+    --sys-bg: #f4f7f6;
+    /* สีพื้นหลังหลังบ้าน */
+    --sys-sidebar: #001f27;
+    --primary-teal: #00C3AA;
+    --text-white: #ffffff;
+    --text-gray: #aab2bd;
+    --pkg-blue: #1a73e8;
+    --pkg-purple: #9c27b0;
+    --pkg-green: #00c853;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Prompt', sans-serif;
+}
+
+
+/* --- HOMEPAGE STYLES --- */
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-white);
+}
+
+body.system-mode {
+    background-color: var(--sys-bg);
+    color: #333;
+    overflow-y: hidden;
+}
+
+.navbar {
+    background: rgba(0, 43, 54, 0.98);
+    padding: 15px 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.nav-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 20px;
+    max-width: 80%;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: 600;
+    color: var(--text-white);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo i {
+    color: var(--pkg-blue);
+}
+
+.nav-links a {
+    color: var(--text-gray);
+    text-decoration: none;
+    margin: 0 15px;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: var(--text-white);
+}
+
+.btn-login {
+    background: transparent;
+    border: 1px solid var(--text-white);
+    color: var(--text-white);
+    padding: 8px 25px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-login:hover {
+    background: var(--text-white);
+    color: var(--bg-dark);
+}
+
+.hero-section {
+    text-align: center;
+    padding: 100px 20px 60px;
+    background: radial-gradient(circle at center, #004e61 0%, var(--bg-dark) 70%);
+}
+
+.hero-content h1 {
+    font-size: 48px;
+    margin-bottom: 25px;
+    line-height: 1.2;
+}
+
+.hero-content p {
+    color: var(--text-gray);
+    font-size: 18px;
+    margin-bottom: 40px;
+}
+
+.btn-primary {
+    background: var(--pkg-green);
+    color: white;
+    padding: 15px 40px;
+    text-decoration: none;
+    border-radius: 30px;
+    font-weight: 600;
+    margin: 0 10px;
+}
+
+.btn-secondary {
+    background: transparent;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    color: white;
+    padding: 13px 40px;
+    text-decoration: none;
+    border-radius: 30px;
+}
+
+.hero-stats {
+    display: flex;
+    justify-content: center;
+    gap: 60px;
+    margin-top: 80px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding-top: 40px;
+}
+
+.stat-item h3 {
+    font-size: 42px;
+    color: var(--primary-teal);
+}
+
+.pricing-section {
+    background: #f4f6f8;
+    color: #333;
+    padding: 80px 20px;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+.pricing-grid {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    flex-wrap: wrap;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.price-card {
+    background: white;
+    width: 340px;
+    padding: 40px 30px;
+    border-radius: 16px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+    text-align: left;
+    position: relative;
+    border: 1px solid #eee;
+    transition: 0.3s;
+}
+
+.price-card:hover {
+    transform: translateY(-10px);
+}
+
+.card-blue {
+    border-top: 5px solid var(--pkg-blue);
+}
+
+.card-purple {
+    border-top: 5px solid var(--pkg-purple);
+    border: 2px solid var(--pkg-purple);
+}
+
+.card-green {
+    border-top: 5px solid var(--pkg-green);
+}
+
+.popular-tag {
+    position: absolute;
+    top: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--pkg-purple);
+    color: white;
+    padding: 8px 20px;
+    border-radius: 20px;
+    font-size: 14px;
+}
+
+.card-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 24px;
+    margin-bottom: 20px;
+    background: #eee;
+}
+
+.card-blue .card-icon {
+    color: var(--pkg-blue);
+    background: #e3f2fd;
+}
+
+.card-purple .card-icon {
+    color: var(--pkg-purple);
+    background: #f3e5f5;
+}
+
+.card-green .card-icon {
+    color: var(--pkg-green);
+    background: #e8f5e9;
+}
+
+.price {
+    font-size: 38px;
+    font-weight: bold;
+    margin-bottom: 30px;
+}
+
+.features-list {
+    list-style: none;
+    margin-bottom: 30px;
+}
+
+.features-list li {
+    padding: 12px 0;
+    border-bottom: 1px solid #f0f0f0;
+    display: flex;
+    gap: 10px;
+    color: #555;
+}
+
+.btn-buy {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    color: white;
+    font-weight: bold;
+}
+
+.btn-buy.btn-blue {
+    background: var(--pkg-blue);
+}
+
+.btn-buy.btn-purple {
+    background: var(--pkg-purple);
+}
+
+.btn-buy.btn-green {
+    background: var(--pkg-green);
+}
+
+
+/* --- SYSTEM DASHBOARD --- */
+
+.app-layout {
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    height: 100vh;
+    background: var(--sys-bg);
+}
+
+.sidebar {
+    background: var(--sys-sidebar);
+    padding: 20px;
+    color: white;
+    display: flex;
+    flex-direction: column;
+}
+
+.brand-side {
+    font-size: 20px;
+    font-weight: bold;
+    margin-bottom: 30px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.badge {
+    font-size: 10px;
+    padding: 2px 6px;
+    background: var(--primary-teal);
+    color: black;
+    border-radius: 4px;
+}
+
+.user-info {
+    display: flex;
+    gap: 10px;
+    padding: 15px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+.avatar {
+    width: 40px;
+    height: 40px;
+    background: var(--pkg-blue);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+}
+
+.menu a {
+    display: flex;
+    gap: 10px;
+    padding: 12px;
+    color: #aab2bd;
+    text-decoration: none;
+    border-radius: 6px;
+    margin-bottom: 5px;
+}
+
+.menu a:hover,
+.menu a.active {
+    background: var(--primary-teal);
+    color: black;
+}
+
+.bottom-menu {
+    margin-top: auto;
+    border-top: 1px solid #333;
+    padding-top: 20px;
+}
+
+.main-content {
+    padding: 30px;
+    overflow-y: auto;
+    position: relative;
+    color: #333;
+}
+
+.hidden {
+    display: none !important;
+}
+
+
+/* Dashboard UI */
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.queue-card {
+    border-left: 5px solid var(--primary-teal);
+}
+
+.big-num {
+    font-size: 32px;
+    font-weight: bold;
+    margin: 10px 0;
+    color: #333;
+}
+
+.text-green {
+    color: var(--pkg-green);
+}
+
+.chat-container {
+    display: flex;
+    flex-direction: column;
+    height: 70vh;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    overflow: hidden;
+}
+
+.chat-head {
+    padding: 15px;
+    background: #f8f9fa;
+    border-bottom: 1px solid #eee;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.chat-body {
+    flex: 1;
+    padding: 20px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.msg {
+    padding: 10px 15px;
+    border-radius: 20px;
+    max-width: 70%;
+    font-size: 14px;
+}
+
+.msg.bot {
+    background: #eee;
+    align-self: flex-start;
+    border-bottom-left-radius: 2px;
+}
+
+.msg.user {
+    background: var(--pkg-blue);
+    color: white;
+    align-self: flex-end;
+    border-bottom-right-radius: 2px;
+}
+
+.chat-foot {
+    padding: 15px;
+    border-top: 1px solid #eee;
+    display: flex;
+    gap: 10px;
+}
+
+.chat-foot input {
+    flex: 1;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 20px;
+    outline: none;
+}
+
+.btn-sm {
+    padding: 5px 10px;
+    border: 1px solid #ddd;
+    background: white;
+    cursor: pointer;
+    border-radius: 4px;
+}
+
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    background: white;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+.data-table th {
+    background: #f8f9fa;
+    padding: 12px;
+    text-align: left;
+    font-weight: 600;
+}
+
+.data-table td {
+    padding: 12px;
+    border-bottom: 1px solid #eee;
+}
+
+.job-item {
+    background: white;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    border-left: 4px solid #ff9800;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+
+/* --- MODALS --- */
+
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    z-index: 200;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    backdrop-filter: blur(5px);
+}
+
+.modal-content {
+    padding: 40px;
+    border-radius: 12px;
+    width: 100%;
+    max-width: 420px;
+    position: relative;
+    text-align: center;
+}
+
+.login-theme,
+.payment-theme {
+    background: white;
+    color: #333;
+}
+
+.close-modal {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    font-size: 24px;
+    cursor: pointer;
+    color: #999;
+}
+
+.logo-icon {
+    font-size: 40px;
+    color: var(--pkg-blue);
+    margin-bottom: 10px;
+}
+
+.input-group {
+    text-align: left;
+    margin-bottom: 15px;
+}
+
+.input-group label {
+    display: block;
+    font-size: 14px;
+    margin-bottom: 5px;
+    color: #666;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+}
+
+.btn-full-login {
+    width: 100%;
+    padding: 12px;
+    background: var(--pkg-blue);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+.btn-full-green {
+    width: 100%;
+    padding: 12px;
+    background: var(--pkg-green);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+.pay-summary {
+    background: #f8f9fa;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+.price-tag {
+    font-size: 24px;
+    color: var(--pkg-green);
+    font-weight: bold;
+}
+
+
+/* --- HERO SECTION (NEW DESIGN) --- */
+
+.hero-section {
+    padding: 100px 20px 60px;
+    /* เว้นบนเยอะหน่อยเผื่อ Navbar */
+    background: radial-gradient(circle at top right, #004e5f 0%, var(--bg-dark) 60%);
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 40px;
+}
+
+
+/* ฝั่งซ้าย: ข้อความ */
+
+.hero-text {
+    flex: 1;
+    min-width: 350px;
+}
+
+.badge-pill {
+    display: inline-block;
+    background: rgba(0, 195, 170, 0.15);
+    color: var(--primary-teal);
+    padding: 6px 15px;
+    border-radius: 30px;
+    font-size: 14px;
+    font-weight: 500;
+    margin-bottom: 20px;
+    border: 1px solid rgba(0, 195, 170, 0.3);
+}
+
+.hero-text h1 {
+    font-size: 48px;
+    line-height: 1.2;
+    margin-bottom: 20px;
+    font-weight: 600;
+}
+
+.highlight-text {
+    color: var(--primary-teal);
+    position: relative;
+    display: inline-block;
+}
+
+
+/* ขีดเส้นใต้สวยๆ */
+
+.highlight-text::after {
+    content: '';
+    position: absolute;
+    bottom: 5px;
+    left: 0;
+    width: 100%;
+    height: 8px;
+    background: rgba(0, 195, 170, 0.3);
+    z-index: -1;
+    border-radius: 4px;
+}
+
+.hero-text p {
+    font-size: 18px;
+    color: var(--text-gray);
+    margin-bottom: 30px;
+    line-height: 1.6;
+    max-width: 500px;
+}
+
+
+/* Stats ด้านล่างปุ่ม */
+
+.trust-stats {
+    margin-top: 40px;
+    display: flex;
+    gap: 40px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding-top: 20px;
+}
+
+.t-item strong {
+    display: block;
+    font-size: 24px;
+    color: white;
+}
+
+.t-item span {
+    font-size: 14px;
+    color: #888;
+}
+
+
+/* ฝั่งขวา: รูปภาพกราฟิก */
+
+.hero-image {
+    flex: 1;
+    min-width: 350px;
+    height: 400px;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.img-circle-bg {
+    width: 350px;
+    height: 350px;
+    background: linear-gradient(45deg, #00C3AA, #004e5f);
+    border-radius: 50%;
+    opacity: 0.1;
+    position: absolute;
+    animation: pulse 3s infinite;
+}
+
+.main-icon {
+    font-size: 180px;
+    color: white;
+    text-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    z-index: 2;
+}
+
+
+/* การ์ดลอยๆ */
+
+.floating-card {
+    position: absolute;
+    background: white;
+    color: #333;
+    padding: 12px 20px;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    font-weight: bold;
+    font-size: 14px;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    animation: float 4s ease-in-out infinite;
+}
+
+.floating-card i {
+    color: var(--pkg-green);
+    font-size: 18px;
+}
+
+.card-1 {
+    top: 60px;
+    left: 20px;
+    animation-delay: 0s;
+}
+
+.card-2 {
+    bottom: 80px;
+    right: 20px;
+    animation-delay: 2s;
+}
+
+
+/* --- FEATURES SECTION --- */
+
+.features-section {
+    padding: 80px 20px;
+    background: var(--bg-dark);
+    /* พื้นหลังเข้มต่อเนื่องจาก Hero */
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+    max-width: 1200px;
+    margin: 40px auto 0;
+}
+
+.feature-box {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    padding: 30px;
+    border-radius: 16px;
+    transition: 0.3s;
+}
+
+.feature-box:hover {
+    background: rgba(255, 255, 255, 0.08);
+    transform: translateY(-5px);
+}
+
+.icon-box {
+    width: 60px;
+    height: 60px;
+    border-radius: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 24px;
+    margin-bottom: 20px;
+}
+
+.color-blue {
+    background: rgba(26, 115, 232, 0.2);
+    color: #1a73e8;
+}
+
+.color-purple {
+    background: rgba(156, 39, 176, 0.2);
+    color: #9c27b0;
+}
+
+.color-green {
+    background: rgba(0, 200, 83, 0.2);
+    color: #00c853;
+}
+
+.feature-box h3 {
+    color: white;
+    margin-bottom: 10px;
+    font-size: 20px;
+}
+
+.feature-box p {
+    color: #aaa;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+
+/* Animation Keyframes */
+
+@keyframes float {
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-15px);
+    }
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(0.95);
+        opacity: 0.1;
+    }
+    50% {
+        transform: scale(1.05);
+        opacity: 0.2;
+    }
+    100% {
+        transform: scale(0.95);
+        opacity: 0.1;
+    }
+}
+
+
+/* Responsive */
+
+@media (max-width: 768px) {
+    .hero-text h1 {
+        font-size: 36px;
+    }
+    .hero-container {
+        flex-direction: column;
+        text-align: center;
+    }
+    .hero-text p {
+        margin: 0 auto 30px;
+    }
+    .hero-btns {
+        justify-content: center;
+    }
+    .trust-stats {
+        justify-content: center;
+    }
+}
+
+.nav-links {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.nav-auth {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+}
+
+.nav-links a {
+    margin: 0 15px;
+}
+
+
+/* ✅ Admin Task Manager */
+
+.admin-head-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.admin-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.admin-filters {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin: 10px 0 14px;
+}
+
+.admin-filters input,
+.admin-filters select {
+    padding: 10px 12px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    outline: none;
+    background: #fff;
+}
+
+.table-wrap {
+    overflow: auto;
+    border-radius: 12px;
+}
+
+.row-actions {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.btn-sm.danger {
+    border-color: #f2b8b8;
+    color: #b00020;
+}
+
+.status-pill,
+.prio-pill {
+    display: inline-block;
+    padding: 6px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    border: 1px solid #ddd;
+}
+
+.status-pill.todo {
+    background: #fff7e6;
+    border-color: #ffe1a3;
+}
+
+.status-pill.doing {
+    background: #e8f3ff;
+    border-color: #b9d9ff;
+}
+
+.status-pill.done {
+    background: #e9f7ef;
+    border-color: #bfe8cc;
+}
+
+.prio-pill.low {
+    background: #f7f7f7;
+}
+
+.prio-pill.mid {
+    background: #eef6ff;
+    border-color: #cfe5ff;
+}
+
+.prio-pill.high {
+    background: #ffeef0;
+    border-color: #ffccd3;
+}
+
+.grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+@media (max-width: 600px) {
+    .grid-2 {
+        grid-template-columns: 1fr;
+    }
+}
+
+.admin-modal-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+
+/* =========================================
+   🆕 MODERN DASHBOARD STYLE (วางต่อท้ายไฟล์ style.css)
+   ========================================= */
+
+.dashboard-header {
+    margin-bottom: 24px;
+}
+
+.dashboard-header h2 {
+    font-size: 1.8rem;
+    font-weight: 600;
+    color: #0f172a;
+}
+
+.dashboard-header p {
+    color: #64748b;
+    margin-top: 5px;
+}
+
+
+/* Grid การ์ดข้อมูล */
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+    margin-bottom: 24px;
+}
+
+.stat-card {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    display: flex;
+    gap: 15px;
+    align-items: start;
+}
+
+.stat-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    flex-shrink: 0;
+}
+
+.stat-value {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #0f172a;
+    margin-top: 5px;
+}
+
+.stat-label {
+    font-size: 0.9rem;
+    color: #64748b;
+}
+
+
+/* สีพื้นหลังไอคอน */
+
+.bg-blue-soft {
+    background: #eff6ff;
+    color: #3b82f6;
+}
+
+.bg-green-soft {
+    background: #f0fdf4;
+    color: #22c55e;
+}
+
+.bg-orange-soft {
+    background: #fff7ed;
+    color: #f97316;
+}
+
+
+/* Layout ซ้าย-ขวา */
+
+.dashboard-content-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 24px;
+}
+
+@media (max-width: 768px) {
+    .dashboard-content-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* Card สีขาวสะอาด */
+
+.modern-card {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 24px;
+}
+
+.card-head {
+    border-bottom: 1px solid #f1f5f9;
+    padding-bottom: 15px;
+    margin-bottom: 15px;
+}
+
+.card-head h3 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #0f172a;
+}
+
+
+/* ปุ่มเมนู */
+
+.action-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+    gap: 15px;
+}
+
+.action-btn {
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 15px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s;
+    background: #f8fafc;
+}
+
+.action-btn:hover {
+    background: #fff;
+    border-color: #3b82f6;
+    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.15);
+}
+
+.action-btn i {
+    font-size: 1.5rem;
+    color: #64748b;
+    margin-bottom: 8px;
+    display: block;
+}
+
+.action-btn span {
+    font-size: 0.85rem;
+    color: #333;
+    font-weight: 500;
+}
+
+
+/* =========================================
+   📍 TIMELINE STYLE (ขั้นตอนการดำเนินการ)
+   ========================================= */
+
+.timeline-item {
+    display: flex;
+    gap: 16px;
+    position: relative;
+    padding-bottom: 24px;
+}
+
+.timeline-item:last-child {
+    padding-bottom: 0;
+}
+
+
+/* เส้นเชื่อมแนวตั้ง */
+
+.timeline-line {
+    position: absolute;
+    left: 18px;
+    /* กึ่งกลางวงกลม */
+    top: 36px;
+    bottom: 0;
+    width: 2px;
+    background-color: #e2e8f0;
+    z-index: 0;
+}
+
+.timeline-item:last-child .timeline-line {
+    display: none;
+}
+
+
+/* วงกลมไอคอน */
+
+.timeline-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: #f8fafc;
+    border: 2px solid #e2e8f0;
+    color: #94a3b8;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1;
+    flex-shrink: 0;
+    font-size: 0.9rem;
+}
+
+
+/* สถานะ: สำเร็จแล้ว (สีเขียว) */
+
+.timeline-item.done .timeline-icon {
+    background: #10b981;
+    border-color: #10b981;
+    color: white;
+}
+
+.timeline-item.done .timeline-line {
+    background-color: #10b981;
+}
+
+
+/* สถานะ: กำลังทำ (สีฟ้า) */
+
+.timeline-item.active .timeline-icon {
+    background: #eff6ff;
+    border-color: #3b82f6;
+    color: #3b82f6;
+    box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.2);
+}
+
+
+/* ข้อความ */
+
+.timeline-content h4 {
+    font-size: 0.95rem;
+    margin: 0 0 4px;
+    color: #334155;
+}
+
+.timeline-content p {
+    font-size: 0.85rem;
+    color: #64748b;
+    margin: 0;
+}
+
+.timeline-item.done h4 {
+    color: #0f172a;
+    font-weight: 600;
+}
+
+.timeline-item.active h4 {
+    color: #3b82f6;
+    font-weight: 700;
+}
+/* =========================
+   CHAT WIDGET STYLES
+   ========================= */
+
+/* ปุ่มลอยมุมขวาล่าง */
+.chat-toggle-btn {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background-color: #00C3AA;
+    color: white;
+    border: none;
+    padding: 15px 25px;
+    border-radius: 50px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(0, 195, 170, 0.4);
+    z-index: 1000;
+    transition: transform 0.3s;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.chat-toggle-btn:hover {
+    transform: scale(1.05);
+    background-color: #00a892;
+}
+
+/* ตัวกล่องแชท */
+.chat-widget {
+    position: fixed;
+    bottom: 90px;
+    right: 30px;
+    width: 320px;
+    height: 450px;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 5px 25px rgba(0,0,0,0.15);
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid #eee;
+    font-family: 'Prompt', sans-serif;
+}
+
+/* ซ่อนกล่องแชท */
+.chat-widget.hidden {
+    display: none;
+}
+
+/* ส่วนหัวกล่องแชท */
+.chat-header {
+    background: #002b36;
+    color: white;
+    padding: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.chat-title { font-weight: 600; display: flex; align-items: center; gap: 8px; }
+.close-chat { background: none; border: none; color: white; font-size: 24px; cursor: pointer; }
+
+/* พื้นที่ข้อความ */
+.chat-body {
+    flex: 1;
+    padding: 15px;
+    background: #f4f7f6;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* บอลลูนข้อความ */
+.chat-msg {
+    max-width: 80%;
+    padding: 10px 14px;
+    border-radius: 10px;
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+.bot-msg {
+    background: white;
+    color: #333;
+    align-self: flex-start;
+    border-bottom-left-radius: 2px;
+    border: 1px solid #e0e0e0;
+}
+
+.user-msg {
+    background: #00C3AA;
+    color: white;
+    align-self: flex-end;
+    border-bottom-right-radius: 2px;
+}
+
+/* ช่องพิมพ์ข้อความ */
+.chat-footer {
+    padding: 10px;
+    background: white;
+    border-top: 1px solid #eee;
+    display: flex;
+    gap: 5px;
+}
+
+.chat-footer input {
+    flex: 1;
+    padding: 8px 12px;
+    border: 1px solid #ddd;
+    border-radius: 20px;
+    outline: none;
+}
+
+.chat-footer button {
+    background: #002b36;
+    color: white;
+    border: none;
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.chat-footer button:hover { background: #00C3AA; }
